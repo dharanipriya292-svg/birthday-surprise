@@ -11,7 +11,6 @@
 
 :root{
  --pink:#ff6f91;
- --cream:#fff7f7;
  --ink:#572d3a;
 }
 
@@ -41,7 +40,10 @@ main{
  text-align:center;
 }
 
-.intro{max-width:720px;animation:fadeUp 1s ease both}
+.intro{
+ max-width:720px;
+ animation:fadeUp 1s ease both;
+}
 
 .kicker{
  font:600 11px Arial,sans-serif;
@@ -75,48 +77,77 @@ h1{
  font-size:15px;
  cursor:pointer;
  box-shadow:0 9px 24px #a33e6238;
+ transition:.25s;
 }
 
-.heart{display:inline-block;color:#d34e78;animation:pulse 1.4s infinite}
+.start:hover{transform:translateY(-2px)}
+.start:disabled{opacity:.7;cursor:default}
+
+.heart{
+ display:inline-block;
+ color:#d34e78;
+ animation:pulse 1.4s infinite;
+}
+
+/* MAIN EXPERIENCE */
 
 .experience{
  width:100%;
- max-width:1250px;
+ max-width:1350px;
  display:grid;
- grid-template-columns:minmax(130px,1fr) minmax(250px,600px) minmax(130px,1fr);
+ grid-template-columns:minmax(155px,1fr) minmax(250px,600px) minmax(155px,1fr);
  align-items:center;
- gap:15px;
+ gap:16px;
  margin-top:30px;
 }
 
 .words{
  display:flex;
  flex-direction:column;
- align-items:center;
+ align-items:stretch;
  justify-content:center;
- gap:15px;
+ gap:12px;
+}
+
+.column-title{
+ font:700 clamp(12px,1.5vw,16px) Arial,sans-serif;
+ letter-spacing:1px;
+ color:#963b60;
+ margin-bottom:8px;
+ padding:12px 5px;
+ border-bottom:2px solid #ffffffa8;
 }
 
 .emotion{
  width:100%;
- padding:13px 8px;
- border-radius:17px;
- background:#ffffffb8;
+ padding:12px 6px;
+ border-radius:15px;
+ background:#ffffffbd;
  border:1px solid #ffffffd9;
  color:#923c61;
- font:600 clamp(12px,1.5vw,16px) Arial,sans-serif;
+ font:600 clamp(12px,1.4vw,16px) Arial,sans-serif;
  box-shadow:0 5px 18px #8e3d5b20;
  opacity:0;
- transform:translateY(22px) scale(.9);
+ transform:translateY(20px) scale(.9);
+ transition:background .3s ease;
 }
 
 .emotion.show{
  animation:emotionAppear .8s ease forwards;
 }
 
-@keyframes emotionAppear{
- to{opacity:1;transform:translateY(0) scale(1)}
+.emotion:hover{
+ background:#fff;
 }
+
+@keyframes emotionAppear{
+ to{
+  opacity:1;
+  transform:translateY(0) scale(1);
+ }
+}
+
+/* PHOTO HEART */
 
 .heart-wrap{
  width:100%;
@@ -151,7 +182,10 @@ h1{
  min-height:0;
 }
 
-.tile.visible{opacity:1;transform:scale(1) rotate(0)}
+.tile.visible{
+ opacity:1;
+ transform:scale(1) rotate(0);
+}
 
 .tile img{
  width:100%;
@@ -160,15 +194,20 @@ h1{
  display:block;
 }
 
+/* ENDING */
+
 .ending{
- max-width:700px;
+ max-width:750px;
  margin:35px auto 0;
  opacity:0;
  transform:translateY(14px);
  transition:all 1s ease;
 }
 
-.ending.show{opacity:1;transform:translateY(0)}
+.ending.show{
+ opacity:1;
+ transform:translateY(0);
+}
 
 .ending h2{
  font-size:clamp(26px,5vw,42px);
@@ -190,6 +229,19 @@ h1{
  margin-top:18px;
 }
 
+.music-button{
+ margin-top:20px;
+ padding:12px 24px;
+ border:0;
+ border-radius:30px;
+ background:#b84f72;
+ color:white;
+ cursor:pointer;
+ font-size:14px;
+}
+
+/* FLOATING EFFECTS */
+
 .float{
  position:fixed;
  bottom:-30px;
@@ -210,41 +262,59 @@ h1{
 }
 
 @keyframes rise{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+ to{
+  transform:translateY(-110vh) rotate(360deg);
+  opacity:0;
+ }
 }
 
-.music-button{
- margin-top:20px;
- padding:12px 24px;
- border:0;
- border-radius:30px;
- background:#b84f72;
- color:white;
- cursor:pointer;
- font-size:14px;
-}
+/* MOBILE */
 
-@media(max-width:650px){
+@media(max-width:750px){
+
+ main{padding:25px 8px 35px}
+
  .experience{
   grid-template-columns:1fr;
-  gap:15px;
+  gap:18px;
  }
+
+ .heart-wrap{
+  width:min(96vw,500px);
+  margin:auto;
+ }
+
  .words{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:9px;
  }
- .heart-wrap{width:96vw;margin:auto}
+
+ .column-title{
+  grid-column:1/-1;
+ }
+
+ .emotion{
+  border-radius:12px;
+  padding:11px 4px;
+  font-size:13px;
+ }
+
  .tile{border-radius:4px}
  .heart-grid{gap:3px}
 }
+
 </style>
 </head>
 
 <body>
+
 <main>
 
+<!-- INTRO PAGE -->
+
 <section class="intro" id="intro">
+
  <div class="kicker">A little surprise, made with love</div>
 
  <h1>
@@ -253,50 +323,93 @@ h1{
  </h1>
 
  <p class="sub">
- Every picture holds a little moment, a little laughter,
- and a whole lot of love. Tap below and see them come together.
+  Every picture holds a little moment, a little laughter,
+  and a whole lot of love. Tap below and see them come together.
  </p>
 
- <button class="start" id="startBtn">Open my heart ♥</button>
+ <button class="start" id="startBtn">
+  Open my heart ♥
+ </button>
+
 </section>
+
+
+<!-- MAIN HEART AND EMOTIONS -->
 
 <section class="experience" id="experience" style="display:none">
 
- <div class="words" id="leftWords"></div>
+ <!-- HAPPY SIDE -->
+
+ <div class="words" id="leftWords">
+
+  <div class="column-title">
+   HAPPY & CRAZY ❤️
+  </div>
+
+ </div>
+
+
+ <!-- CENTRE HEART -->
 
  <section class="heart-wrap" id="heartWrap">
+
   <div class="heart-grid" id="heartGrid"></div>
+
  </section>
 
- <div class="words" id="rightWords"></div>
+
+ <!-- EMOTIONAL SIDE -->
+
+ <div class="words" id="rightWords">
+
+  <div class="column-title">
+   EMOTIONAL & SAD 🥺
+  </div>
+
+ </div>
 
 </section>
+
+
+<!-- FINAL MESSAGE -->
 
 <section class="ending" id="ending">
 
  <h2>Happiest Birthday, Bujji Madam! ❤️</h2>
 
  <p>
- These 28 pictures are only a few pieces of the countless memories
- I treasure with you. Thank you for being my favourite person,
- my comfort, and my forever special one.
+  These 28 pictures are only a few pieces of the countless
+  memories I treasure with you. Thank you for being my
+  favourite person, my comfort, and my forever special one.
  </p>
 
  <p style="margin-top:12px">
- <strong>Still 12 more surprises are waiting for you! 🎁</strong>
+  <strong>
+   Still 12 more surprises are waiting for you! 🎁
+  </strong>
  </p>
 
- <div class="note">With all my love, always ♥</div>
+ <div class="note">
+  With all my love, always ♥
+ </div>
 
- <button class="music-button" id="musicBtn">▶ Play our music</button>
+ <button class="music-button" id="musicBtn">
+  ▶ Play our music
+ </button>
 
 </section>
 
 </main>
 
+
+<!-- BACKGROUND MUSIC -->
+
 <audio id="music" src="music.mp3" preload="auto" loop></audio>
 
+
 <script>
+
+/* ORIGINAL 28 PHOTO HEART POSITIONS */
 
 const positions=[
  [1,1],[1,2],[1,5],[1,6],
@@ -307,87 +420,134 @@ const positions=[
  [6,3],[6,4]
 ];
 
+
+/* CREATE 28 PHOTO TILES */
+
 const grid=document.getElementById('heartGrid');
 
 positions.forEach(([r,c],i)=>{
+
  const tile=document.createElement('div');
+
  tile.className='tile';
  tile.style.gridRow=r;
  tile.style.gridColumn=c;
 
  const img=document.createElement('img');
+
  img.src=`photos/photo-${String(i).padStart(3,'0')}.jpg`;
  img.alt=`Memory ${i+1}`;
+ img.loading='eager';
 
  tile.appendChild(img);
  grid.appendChild(tile);
+
 });
 
-/* EMOTIONAL WORDS */
+
+/* ALL 10 HAPPY AND CRAZY EMOTIONS */
 
 const leftMessages=[
- "Your caring heart ❤️",
- "Your beautiful smile",
- "Your endless love",
- "Your warm hugs",
- "Your little gestures",
- "Our precious memories"
+ "Love ❤️",
+ "Laughter 😂",
+ "Madness 🤭",
+ "Care 🫶",
+ "Happiness 🌸",
+ "Naughty 😜",
+ "Memories ✨",
+ "Together ♾️",
+ "Trust 🤞",
+ "Forever ❤️"
 ];
+
+
+/* ALL 10 EMOTIONAL AND SAD EMOTIONS */
 
 const rightMessages=[
- "A little ammoru thalli 😄",
- "Your innocent craziness",
- "Your strength and kindness",
- "Your priceless presence",
- "My forever favourite",
- "Simply irreplaceable ❤️"
+ "Tears 🥺",
+ "Missing 💔",
+ "Silence 🤍",
+ "Pain 🥹",
+ "Fights 😭",
+ "Ups & Downs",
+ "Loneliness",
+ "Forgiveness",
+ "Healing 🫂",
+ "Strength 💗"
 ];
 
+
+/* SHOW EMOTIONS ONE BY ONE */
+
 function showMessages(container,messages,delay){
+
  messages.forEach((message,i)=>{
+
   const item=document.createElement('div');
+
   item.className='emotion';
   item.textContent=message;
+
   container.appendChild(item);
 
   setTimeout(()=>{
    item.classList.add('show');
-  },delay+i*1100);
+  },delay+i*950);
+
  });
+
 }
+
 
 /* FLOATING HEARTS */
 
 function floatHeart(){
+
  const el=document.createElement('div');
+
  el.className='float';
- el.textContent=['♥','♡','✦','💗'][Math.floor(Math.random()*4)];
+
+ el.textContent=['♥','♡','✦','💗'][
+  Math.floor(Math.random()*4)
+ ];
+
  el.style.left=Math.random()*100+'vw';
+
  el.style.fontSize=(13+Math.random()*18)+'px';
+
  el.style.animationDuration=(7+Math.random()*6)+'s';
 
  document.body.appendChild(el);
 
  setTimeout(()=>el.remove(),14000);
+
 }
 
 setInterval(floatHeart,800);
 
-/* START SURPRISE */
+
+/* START THE SURPRISE */
 
 let started=false;
 
 document.getElementById('startBtn').addEventListener('click',async()=>{
 
  if(started)return;
+
  started=true;
 
- document.getElementById('startBtn').disabled=true;
- document.getElementById('startBtn').textContent='A little love is unfolding… ♥';
+ const btn=document.getElementById('startBtn');
+
+ btn.disabled=true;
+ btn.textContent='A little love is unfolding… ♥';
 
  document.getElementById('experience').style.display='grid';
 
+
+ /* START MUSIC */
+
  const music=document.getElementById('music');
+
  music.volume=.75;
 
  try{
@@ -395,47 +555,85 @@ document.getElementById('startBtn').addEventListener('click',async()=>{
   document.getElementById('musicBtn').textContent='❚❚ Pause music';
  }catch(e){}
 
- showMessages(document.getElementById('leftWords'),leftMessages,1200);
- showMessages(document.getElementById('rightWords'),rightMessages,1800);
+
+ /* SHOW BOTH EMOTION COLUMNS */
+
+ showMessages(
+  document.getElementById('leftWords'),
+  leftMessages,
+  500
+ );
+
+ showMessages(
+  document.getElementById('rightWords'),
+  rightMessages,
+  1000
+ );
+
+
+ /* FORM THE PHOTO HEART */
 
  const heartWrap=document.getElementById('heartWrap');
 
  setTimeout(()=>{
+
   heartWrap.classList.add('show');
 
-  const tiles=[...document.querySelectorAll('.tile')];
+  const tiles=[
+   ...document.querySelectorAll('.tile')
+  ];
 
   tiles.forEach((tile,i)=>{
+
    setTimeout(()=>{
     tile.classList.add('visible');
    },350+i*150);
+
   });
 
+
+  /* FINAL BIRTHDAY MESSAGE */
+
   setTimeout(()=>{
+
    document.getElementById('ending').classList.add('show');
+
   },350+tiles.length*150+700);
 
  },500);
 
 });
 
-/* MUSIC CONTROL */
+
+/* MUSIC PLAY / PAUSE */
 
 document.getElementById('musicBtn').addEventListener('click',async()=>{
+
  const music=document.getElementById('music');
+
  const btn=document.getElementById('musicBtn');
 
  if(music.paused){
+
   try{
+
    await music.play();
+
    btn.textContent='❚❚ Pause music';
+
   }catch(e){}
+
  }else{
+
   music.pause();
+
   btn.textContent='▶ Play our music';
+
  }
+
 });
 
 </script>
+
 </body>
 </html>
