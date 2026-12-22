@@ -1,63 +1,304 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Heart Full of Memories ❤️</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--pink:#ff6f91;--cream:#fff7f7;--ink:#572d3a}
-body{min-height:100vh;background:radial-gradient(circle at top,#fff0f4 0,#ffe1e9 38%,#f8cbd8 100%);font-family:Georgia,'Times New Roman',serif;color:var(--ink);overflow-x:hidden}
-main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 14px 48px;text-align:center}
+
+:root{
+ --pink:#ff6f91;
+ --cream:#fff7f7;
+ --ink:#572d3a;
+}
+
+body{
+ min-height:100vh;
+ background:linear-gradient(120deg,#ffe1eb,#f8dfff,#dff3ff,#fff0d9);
+ background-size:300% 300%;
+ animation:bgChange 15s ease infinite;
+ font-family:Georgia,'Times New Roman',serif;
+ color:var(--ink);
+ overflow-x:hidden;
+}
+
+@keyframes bgChange{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+
+main{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:28px 14px 48px;
+ text-align:center;
+}
+
 .intro{max-width:720px;animation:fadeUp 1s ease both}
-.kicker{font:600 11px/1.4 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#b34e70;margin-bottom:14px}
-h1{font-size:clamp(30px,6vw,58px);font-weight:normal;line-height:1.08;margin-bottom:12px}
-.sub{font-size:clamp(15px,2.5vw,19px);line-height:1.6;color:#895366;margin:0 auto 25px;max-width:560px}
-.start{border:0;border-radius:999px;background:#b84f72;color:white;padding:14px 28px;font-size:15px;letter-spacing:.4px;box-shadow:0 9px 24px #a33e6238;cursor:pointer;transition:.25s}
-.start:hover{transform:translateY(-2px);background:#9e3d60}
-.heart-wrap{width:min(94vw,700px);margin:30px auto 0;opacity:0;transform:scale(.88);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 20px #9f46652b)}
-.heart-wrap.show{opacity:1;transform:scale(1)}
-.heart-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,1fr);gap:clamp(3px,.7vw,7px);aspect-ratio:1/1}
-.tile{overflow:hidden;border-radius:8px;background:#f7cbd7;opacity:0;transform:scale(.55) rotate(-8deg);transition:opacity .65s ease,transform .75s cubic-bezier(.2,.8,.2,1);box-shadow:0 3px 9px #71354a26;min-width:0;min-height:0}
-.tile.visible{opacity:1;transform:scale(1) rotate(0)}
-.tile img{width:100%;height:100%;object-fit:cover;display:block}
-.ending{max-width:650px;margin:25px auto 0;opacity:0;transform:translateY(14px);transition:all 1s ease}
-.ending.show{opacity:1;transform:translateY(0)}
-.ending h2{font-size:clamp(26px,5vw,42px);font-weight:normal;color:#a53e64;margin-bottom:9px}
-.ending p{font-size:clamp(15px,2.4vw,19px);line-height:1.7;color:#80475b}
+
+.kicker{
+ font:600 11px Arial,sans-serif;
+ letter-spacing:4px;
+ text-transform:uppercase;
+ color:#b34e70;
+ margin-bottom:14px;
+}
+
+h1{
+ font-size:clamp(30px,6vw,58px);
+ font-weight:normal;
+ line-height:1.08;
+ margin-bottom:12px;
+}
+
+.sub{
+ font-size:clamp(15px,2.5vw,19px);
+ line-height:1.6;
+ color:#895366;
+ margin:0 auto 25px;
+ max-width:560px;
+}
+
+.start{
+ border:0;
+ border-radius:999px;
+ background:#b84f72;
+ color:white;
+ padding:14px 28px;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 9px 24px #a33e6238;
+}
+
 .heart{display:inline-block;color:#d34e78;animation:pulse 1.4s infinite}
-.note{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#a86a7e;margin-top:18px}
-.float{position:fixed;bottom:-30px;pointer-events:none;color:#d85e84;opacity:.45;animation:rise linear forwards;z-index:0}
-main>*{position:relative;z-index:1}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse{50%{transform:scale(1.18)}}
-@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
-@media(max-width:480px){main{padding:25px 8px 35px}.heart-wrap{width:96vw}.tile{border-radius:4px}.heart-grid{gap:3px}}
+
+.experience{
+ width:100%;
+ max-width:1250px;
+ display:grid;
+ grid-template-columns:minmax(130px,1fr) minmax(250px,600px) minmax(130px,1fr);
+ align-items:center;
+ gap:15px;
+ margin-top:30px;
+}
+
+.words{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:15px;
+}
+
+.emotion{
+ width:100%;
+ padding:13px 8px;
+ border-radius:17px;
+ background:#ffffffb8;
+ border:1px solid #ffffffd9;
+ color:#923c61;
+ font:600 clamp(12px,1.5vw,16px) Arial,sans-serif;
+ box-shadow:0 5px 18px #8e3d5b20;
+ opacity:0;
+ transform:translateY(22px) scale(.9);
+}
+
+.emotion.show{
+ animation:emotionAppear .8s ease forwards;
+}
+
+@keyframes emotionAppear{
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.heart-wrap{
+ width:100%;
+ opacity:0;
+ transform:scale(.88);
+ transition:opacity 1s ease,transform 1s ease;
+ filter:drop-shadow(0 14px 20px #9f46652b);
+}
+
+.heart-wrap.show{
+ opacity:1;
+ transform:scale(1);
+}
+
+.heart-grid{
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ grid-template-rows:repeat(6,1fr);
+ gap:clamp(3px,.7vw,7px);
+ aspect-ratio:1/1;
+}
+
+.tile{
+ overflow:hidden;
+ border-radius:8px;
+ background:#f7cbd7;
+ opacity:0;
+ transform:scale(.55) rotate(-8deg);
+ transition:opacity .65s ease,transform .75s ease;
+ box-shadow:0 3px 9px #71354a26;
+ min-width:0;
+ min-height:0;
+}
+
+.tile.visible{opacity:1;transform:scale(1) rotate(0)}
+
+.tile img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+.ending{
+ max-width:700px;
+ margin:35px auto 0;
+ opacity:0;
+ transform:translateY(14px);
+ transition:all 1s ease;
+}
+
+.ending.show{opacity:1;transform:translateY(0)}
+
+.ending h2{
+ font-size:clamp(26px,5vw,42px);
+ font-weight:normal;
+ color:#a53e64;
+ margin-bottom:12px;
+}
+
+.ending p{
+ font-size:clamp(15px,2.4vw,19px);
+ line-height:1.7;
+ color:#80475b;
+}
+
+.note{
+ font:11px Arial,sans-serif;
+ letter-spacing:2px;
+ color:#a86a7e;
+ margin-top:18px;
+}
+
+.float{
+ position:fixed;
+ bottom:-30px;
+ pointer-events:none;
+ color:#d85e84;
+ opacity:.45;
+ animation:rise linear forwards;
+ z-index:5;
+}
+
+@keyframes fadeUp{
+ from{opacity:0;transform:translateY(16px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.18)}
+}
+
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+.music-button{
+ margin-top:20px;
+ padding:12px 24px;
+ border:0;
+ border-radius:30px;
+ background:#b84f72;
+ color:white;
+ cursor:pointer;
+ font-size:14px;
+}
+
+@media(max-width:650px){
+ .experience{
+  grid-template-columns:1fr;
+  gap:15px;
+ }
+ .words{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+ }
+ .heart-wrap{width:96vw;margin:auto}
+ .tile{border-radius:4px}
+ .heart-grid{gap:3px}
+}
 </style>
 </head>
+
 <body>
 <main>
-  <section class="intro" id="intro">
-    <div class="kicker">A little surprise, made with love</div>
-    <h1>28 memories.<br>One beautiful heart. <span class="heart">♥</span></h1>
-    <p class="sub">Every picture holds a little moment, a little laughter, and a whole lot of love. Tap below and see them come together.</p>
-    <button class="start" id="startBtn">Open my heart ♥</button>
-  </section>
 
-  <section class="heart-wrap" id="heartWrap" aria-label="A heart made from 28 photographs">
-    <div class="heart-grid" id="heartGrid"></div>
-  </section>
+<section class="intro" id="intro">
+ <div class="kicker">A little surprise, made with love</div>
 
-  <section class="ending" id="ending">
-    <h2>Happiest Birthday, Bujji Madam! ❤️</h2>
-    <p>These 28 pictures are only a few pieces of the countless memories I treasure with you. Thank you for being my favourite person, my comfort, and my forever special one.</p>
-    <p style="margin-top:10px"><strong>Still 12 more surprises are waiting for you! 🎁</strong></p>
-    <div class="note">With all my love, always ♥</div>
-  </section>
+ <h1>
+  28 memories.<br>
+  One beautiful heart. <span class="heart">♥</span>
+ </h1>
+
+ <p class="sub">
+ Every picture holds a little moment, a little laughter,
+ and a whole lot of love. Tap below and see them come together.
+ </p>
+
+ <button class="start" id="startBtn">Open my heart ♥</button>
+</section>
+
+<section class="experience" id="experience" style="display:none">
+
+ <div class="words" id="leftWords"></div>
+
+ <section class="heart-wrap" id="heartWrap">
+  <div class="heart-grid" id="heartGrid"></div>
+ </section>
+
+ <div class="words" id="rightWords"></div>
+
+</section>
+
+<section class="ending" id="ending">
+
+ <h2>Happiest Birthday, Bujji Madam! ❤️</h2>
+
+ <p>
+ These 28 pictures are only a few pieces of the countless memories
+ I treasure with you. Thank you for being my favourite person,
+ my comfort, and my forever special one.
+ </p>
+
+ <p style="margin-top:12px">
+ <strong>Still 12 more surprises are waiting for you! 🎁</strong>
+ </p>
+
+ <div class="note">With all my love, always ♥</div>
+
+ <button class="music-button" id="musicBtn">▶ Play our music</button>
+
+</section>
+
 </main>
-<audio id="music" src="music.mp3" preload="auto"></audio>
+
+<audio id="music" src="music.mp3" preload="auto" loop></audio>
+
 <script>
-const positions = [
+
+const positions=[
  [1,1],[1,2],[1,5],[1,6],
  [2,1],[2,2],[2,3],[2,4],[2,5],[2,6],
  [3,1],[3,2],[3,3],[3,4],[3,5],[3,6],
@@ -65,22 +306,136 @@ const positions = [
  [5,2],[5,3],[5,4],[5,5],
  [6,3],[6,4]
 ];
+
 const grid=document.getElementById('heartGrid');
+
 positions.forEach(([r,c],i)=>{
- const tile=document.createElement('div'); tile.className='tile'; tile.style.gridRow=r; tile.style.gridColumn=c;
- const img=document.createElement('img'); img.src=`photos/photo-${String(i).padStart(3,'0')}.jpg`; img.alt=`Memory ${i+1}`; img.loading='eager';
- tile.appendChild(img); grid.appendChild(tile);
+ const tile=document.createElement('div');
+ tile.className='tile';
+ tile.style.gridRow=r;
+ tile.style.gridColumn=c;
+
+ const img=document.createElement('img');
+ img.src=`photos/photo-${String(i).padStart(3,'0')}.jpg`;
+ img.alt=`Memory ${i+1}`;
+
+ tile.appendChild(img);
+ grid.appendChild(tile);
 });
-function floatHeart(){const el=document.createElement('div');el.className='float';el.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(13+Math.random()*18)+'px';el.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),14000)}
-setInterval(floatHeart,900);
+
+/* EMOTIONAL WORDS */
+
+const leftMessages=[
+ "Your caring heart ❤️",
+ "Your beautiful smile",
+ "Your endless love",
+ "Your warm hugs",
+ "Your little gestures",
+ "Our precious memories"
+];
+
+const rightMessages=[
+ "A little ammoru thalli 😄",
+ "Your innocent craziness",
+ "Your strength and kindness",
+ "Your priceless presence",
+ "My forever favourite",
+ "Simply irreplaceable ❤️"
+];
+
+function showMessages(container,messages,delay){
+ messages.forEach((message,i)=>{
+  const item=document.createElement('div');
+  item.className='emotion';
+  item.textContent=message;
+  container.appendChild(item);
+
+  setTimeout(()=>{
+   item.classList.add('show');
+  },delay+i*1100);
+ });
+}
+
+/* FLOATING HEARTS */
+
+function floatHeart(){
+ const el=document.createElement('div');
+ el.className='float';
+ el.textContent=['♥','♡','✦','💗'][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+'vw';
+ el.style.fontSize=(13+Math.random()*18)+'px';
+ el.style.animationDuration=(7+Math.random()*6)+'s';
+
+ document.body.appendChild(el);
+
+ setTimeout(()=>el.remove(),14000);
+}
+
+setInterval(floatHeart,800);
+
+/* START SURPRISE */
+
+let started=false;
+
 document.getElementById('startBtn').addEventListener('click',async()=>{
- const btn=document.getElementById('startBtn');btn.disabled=true;btn.textContent='A little love is unfolding… ♥';
- const music=document.getElementById('music');music.volume=.75;try{await music.play()}catch(e){}
- document.getElementById('heartWrap').classList.add('show');
- const tiles=[...document.querySelectorAll('.tile')];
- tiles.forEach((tile,i)=>setTimeout(()=>tile.classList.add('visible'),350+i*150));
- setTimeout(()=>document.getElementById('ending').classList.add('show'),350+tiles.length*150+450);
+
+ if(started)return;
+ started=true;
+
+ document.getElementById('startBtn').disabled=true;
+ document.getElementById('startBtn').textContent='A little love is unfolding… ♥';
+
+ document.getElementById('experience').style.display='grid';
+
+ const music=document.getElementById('music');
+ music.volume=.75;
+
+ try{
+  await music.play();
+  document.getElementById('musicBtn').textContent='❚❚ Pause music';
+ }catch(e){}
+
+ showMessages(document.getElementById('leftWords'),leftMessages,1200);
+ showMessages(document.getElementById('rightWords'),rightMessages,1800);
+
+ const heartWrap=document.getElementById('heartWrap');
+
+ setTimeout(()=>{
+  heartWrap.classList.add('show');
+
+  const tiles=[...document.querySelectorAll('.tile')];
+
+  tiles.forEach((tile,i)=>{
+   setTimeout(()=>{
+    tile.classList.add('visible');
+   },350+i*150);
+  });
+
+  setTimeout(()=>{
+   document.getElementById('ending').classList.add('show');
+  },350+tiles.length*150+700);
+
+ },500);
+
 });
+
+/* MUSIC CONTROL */
+
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+ const music=document.getElementById('music');
+ const btn=document.getElementById('musicBtn');
+
+ if(music.paused){
+  try{
+   await music.play();
+   btn.textContent='❚❚ Pause music';
+  }catch(e){}
+ }else{
+  music.pause();
+  btn.textContent='▶ Play our music';
+ }
+});
+
 </script>
 </body>
 </html>
